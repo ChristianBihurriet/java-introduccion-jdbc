@@ -4,10 +4,28 @@ Primera práctica de JDBC para 2.º DAM en el módulo de Acceso a Datos. Cada cl
 
 ## Requisitos previos
 
-- JDK 21 y Maven. Comprueba con `mvn -version` que Maven utiliza Java 21.
+- JDK 21 y Maven.
+- Git para clonar el repositorio.
 - Docker y Docker Compose.
 - DBeaver Community.
 - VS Code con soporte para Java y Maven, por ejemplo, con la extensión *Extension Pack for Java*.
+
+## Verificar la instalación
+
+Abre una terminal y ejecuta estos comandos. En Windows o macOS, abre Docker Desktop antes de comprobar el motor con `docker info`.
+
+| Comando | Resultado esperado |
+| --- | --- |
+| `java -version` | Muestra Java 21. |
+| `javac -version` | Muestra `javac 21` o `javac 21.x`. Confirma que el compilador del JDK está disponible. |
+| `mvn -version` | Muestra la versión de Maven y `Java version: 21...`. Si Maven usa otra versión, revisa `JAVA_HOME` y `PATH`. |
+| `git --version` | Muestra la versión de Git. |
+| `docker --version` | Muestra la versión del cliente de Docker. |
+| `docker compose version` | Muestra la versión de Docker Compose. |
+| `docker info` | Muestra la información del servidor Docker. Si indica que no puede conectarse, comprueba que el motor esté en marcha. |
+| `code --version` | Muestra la versión de VS Code y confirma que puedes abrir el proyecto con `code .`. |
+
+En VS Code, abre **Extensiones** y comprueba que **Extension Pack for Java** esté instalado y habilitado, o que tengas extensiones equivalentes para ejecutar Java e importar proyectos Maven. Abre también **DBeaver Community** y comprueba que puedes seleccionar **PostgreSQL** al crear una conexión. La conexión se prueba después de arrancar el contenedor.
 
 ## Puesta en marcha
 
