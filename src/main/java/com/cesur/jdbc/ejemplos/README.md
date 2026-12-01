@@ -1,6 +1,6 @@
 # JDBC en Java 21
 
-Este cuaderno acompaña los seis ejemplos de la primera clase. Todos trabajan con la tabla `productos` de PostgreSQL. Para preparar la base de datos y ejecutar las clases, consulta el [README del proyecto](../../../../../../../README.md).
+Este cuaderno acompaña los seis ejemplos de la primera clase. El primero comprueba la conexión y los demás trabajan con la tabla `productos` de PostgreSQL. Para preparar la base de datos y ejecutar las clases, consulta el [README del proyecto](../../../../../../../README.md).
 
 ## JDBC, el driver y la conexión
 
@@ -37,7 +37,7 @@ try (PreparedStatement ps = cn.prepareStatement(sql)) {
 
 Cada `?` representa un valor. Las posiciones empiezan en **1** y se cuentan de izquierda a derecha. Aquí el parámetro 1 es el precio máximo y el 2 es el stock mínimo. Vincula todos los parámetros antes de ejecutar la sentencia.
 
-Los métodos `setTipo()` se llaman según el tipo del valor, como `setString()` o `setInt()`. Para buscar por nombre se escribe `WHERE nombre = ?` sin comillas alrededor del marcador y se vincula el valor con `ps.setString(1, "Teclado")`. JDBC envía los valores como datos separados de la sentencia, lo que evita la inyección SQL a través de los valores parametrizados. [Ejemplo 03](Ejemplo03SelectParametros.java)
+La notación `setTipo()` representa una familia de métodos. Elige el que corresponda al tipo del valor, como `setString()` o `setInt()`. Para buscar por nombre se escribe `WHERE nombre = ?` sin comillas alrededor del marcador y se vincula el valor con `ps.setString(1, "Teclado")`. Al vincular un valor, el driver lo trata como dato, lo que evita la inyección SQL a través de ese parámetro. Los marcadores se usan para valores. Los nombres de tablas y columnas forman parte de la sentencia. [Ejemplo 03](Ejemplo03SelectParametros.java)
 
 | Columna | Tipo PostgreSQL | Tipo Java | Vincular un parámetro | Leer una columna |
 | --- | --- | --- | --- | --- |

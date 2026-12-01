@@ -15,10 +15,10 @@ Primera práctica de JDBC para 2.º DAM en el módulo de Acceso a Datos. Cada cl
 2. Si utilizas Windows o macOS, abre Docker Desktop y espera a que arranque.
 3. Levanta PostgreSQL con `docker compose up -d`.
 4. Comprueba el estado del servicio con `docker compose ps`.
-5. Ejecuta `docker compose exec postgres pg_isready -U dam -d jdbc_demo` y espera a que indique que acepta conexiones.
+5. Ejecuta `docker compose exec postgres pg_isready -h 127.0.0.1 -U dam -d jdbc_demo` y espera a que indique que acepta conexiones. La opción `-h` comprueba el servidor por TCP y evita confundirlo con el servidor temporal de inicialización. Para verificar también el esquema, ejecuta `docker compose exec postgres psql -U dam -d jdbc_demo -c "SELECT id, nombre, categoria_id FROM productos ORDER BY id;"`. En una base nueva deben aparecer cinco filas.
 6. Abre el proyecto con `code .`.
 7. Espera a que VS Code importe el proyecto Maven. Puedes ejecutar `mvn compile` desde la terminal para descargar las dependencias y compilar las clases.
-8. Abre una clase de `src/main/java/com/cesur/jdbc/ejemplos` y pulsa **Run** encima de su método `main`. Repite el paso para cada ejemplo en el orden indicado más abajo.
+8. Abre una clase de `src/main/java/com/cesur/jdbc/ejemplos` y pulsa **Run** encima de su método `main`. Sigue el orden indicado más abajo y haz los ejercicios antes del ejemplo 04 si quieres comparar con los datos iniciales. La [guía de teoría JDBC](src/main/java/com/cesur/jdbc/ejemplos/README.md) acompaña los ejemplos.
 
 ## Conexión desde DBeaver
 
@@ -100,7 +100,7 @@ Abre las clases de `src/main/java/com/cesur/jdbc/ejercicios`, sustituye el mensa
 | `docker compose down` | Elimina el contenedor y la red del proyecto y conserva el volumen de datos. |
 | `docker compose down -v` | Elimina también el volumen persistente y todos sus datos. |
 
-PostgreSQL ejecuta `sql/init.sql` únicamente al inicializar un volumen nuevo. Reiniciar el servicio conserva los cambios que hayas hecho.
+La imagen de PostgreSQL ejecuta `sql/init.sql` únicamente al inicializar el directorio de datos de un volumen nuevo. Reiniciar el servicio conserva el esquema y los datos. Si reutilizas un volumen anterior a la incorporación de las categorías, seguirá con el esquema antiguo y los ejemplos que usan `categoria_id` fallarán. Para un volumen de práctica que puedas descartar, usa el procedimiento de reinicio de abajo.
 
 **Atención. El primer comando elimina todos los datos persistentes de esta práctica.** Para recuperar las categorías y los cinco productos originales, ejecuta desde la carpeta del proyecto:
 
