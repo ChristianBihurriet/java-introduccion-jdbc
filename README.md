@@ -63,19 +63,31 @@ SELECT * FROM productos ORDER BY id;
 | `nombre` | `VARCHAR(100)` | `String` | `getString()` |
 | `precio` | `NUMERIC(10, 2)` | `BigDecimal` | `getBigDecimal()` |
 | `stock` | `INTEGER` | `int` | `getInt()` |
+| `categoria_id` | `BIGINT` | `long` | `getLong()` |
 
 Los precios se construyen con cadenas como `new BigDecimal("59.99")` para conservar exactamente el valor decimal.
+
+## Productos y categorías
+
+Cada producto pertenece a una categoría. La columna `productos.categoria_id` es obligatoria y referencia `categorias.id`. Una categoría puede agrupar varios productos. Los datos iniciales incluyen Perifericos (1), Pantallas (2) y Audio (3). Puedes consultar sus IDs con `SELECT * FROM categorias ORDER BY id;` en DBeaver.
 
 ## Orden recomendado de ejecución
 
 1. `Ejemplo01Conexion` abre la conexión y comprueba su validez.
 2. `Ejemplo02Select` lista todos los productos y muestra cómo recorrer un `ResultSet`.
 3. `Ejemplo03SelectParametros` busca por ID, por nombre y por una combinación de precio máximo y stock mínimo.
-4. `Ejemplo04Insert` inserta un `Microfono` con un ID generado por PostgreSQL. Cada ejecución añade una fila.
+4. `Ejemplo04Insert` inserta un `Microfono` en la categoría Audio. PostgreSQL genera el ID del producto y cada ejecución añade una fila.
 5. `Ejemplo05Update` cambia a `55.00` el precio del producto con ID 1.
 6. `Ejemplo06Delete` elimina el producto con ID 5. Una segunda ejecución normalmente afecta a cero filas.
 
 **Los ejemplos INSERT, UPDATE y DELETE modifican permanentemente los datos de prueba.** Puedes comprobar cada cambio en DBeaver.
+
+## Ejercicios de la primera clase
+
+Abre las clases de `src/main/java/com/cesur/jdbc/ejercicios`, sustituye el mensaje provisional por tu código y ejecuta cada `main` desde VS Code.
+
+1. **Ejercicio01Conexion.** Abre y valida una conexión. Puedes hacerlo después del ejemplo 01.
+2. **Ejercicio02BuscarPorStock.** Lista los productos que alcanzan un stock mínimo mediante una consulta parametrizada. Hazlo después del ejemplo 03, antes de modificar los datos de prueba, para comparar el resultado con el esperado.
 
 ## Gestión del contenedor
 
@@ -90,7 +102,7 @@ Los precios se construyen con cadenas como `new BigDecimal("59.99")` para conser
 
 PostgreSQL ejecuta `sql/init.sql` únicamente al inicializar un volumen nuevo. Reiniciar el servicio conserva los cambios que hayas hecho.
 
-**Atención. El primer comando elimina todos los datos persistentes de esta práctica.** Para recuperar la tabla y los cinco productos originales, ejecuta desde la carpeta del proyecto:
+**Atención. El primer comando elimina todos los datos persistentes de esta práctica.** Para recuperar las categorías y los cinco productos originales, ejecuta desde la carpeta del proyecto:
 
 ```bash
 docker compose down -v

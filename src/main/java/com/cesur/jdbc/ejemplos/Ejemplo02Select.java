@@ -28,8 +28,10 @@ public class Ejemplo02Select {
                 String nombre = rs.getString("nombre");
                 BigDecimal precio = rs.getBigDecimal("precio");
                 int stock = rs.getInt("stock");
+                long categoriaId = rs.getLong("categoria_id");
 
-                System.out.printf("%d | %s | %s | stock %d%n", id, nombre, precio, stock);
+                System.out.printf("%d | %s | %s | stock %d | categoría %d%n",
+                        id, nombre, precio, stock, categoriaId);
             }
         } catch (SQLException e) {
             System.err.printf("Error JDBC (SQLState %s): %s%n", e.getSQLState(), e.getMessage());

@@ -16,8 +16,8 @@ public class Ejemplo04Insert {
     public static void main(String[] args) {
         // PostgreSQL genera el ID porque la columna es de identidad.
         String sql = """
-                INSERT INTO productos (nombre, precio, stock)
-                VALUES (?, ?, ?)
+                INSERT INTO productos (nombre, precio, stock, categoria_id)
+                VALUES (?, ?, ?, ?)
                 """;
 
         try (Connection cn = DriverManager.getConnection(URL, USER, PASSWORD);
@@ -25,6 +25,8 @@ public class Ejemplo04Insert {
             ps.setString(1, "Microfono");
             ps.setBigDecimal(2, new BigDecimal("59.99"));
             ps.setInt(3, 12);
+            // La categoría Audio tiene ID 3 en los datos iniciales.
+            ps.setLong(4, 3L);
 
             int filasAfectadas = ps.executeUpdate();
             System.out.printf("Filas insertadas: %d%n", filasAfectadas);
